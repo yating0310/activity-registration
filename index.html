@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<div class="alert alert-danger text-center mb-0">
+
+<h4 class="fw-bold">
+
+⚠ 本活動報名網頁僅供課程練習使用，
+非正式活動報名網站 ⚠
+
+</h4>
+
+</div>
+<div class="bg-warning text-center p-2">
+    網頁負責人編號：113022038
+</div>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>不設限的職涯人生</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+    color:white;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.section{
+    padding:60px 0;
+}
+
+.card-custom{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+#message{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#212529;
+    color:white;
+    margin-top:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <h1>不設限的職涯人生</h1>
+
+    <h3>從外文系走向主持與影音創作</h3>
+
+    <p class="mt-3">
+        探索職涯無限可能，分享主持、影音創作與自媒體發展經驗
+    </p>
+
+</div>
+
+
+<div class="container section">
+
+<div class="card-custom">
+
+<h2>活動資訊</h2>
+
+<hr>
+
+<p><strong>講座名稱：</strong>不設限的職涯人生：從外文系走向主持與影音創作</p>
+
+<p><strong>講者：</strong>許煒婷老師</p>
+
+<p><strong>主辦單位：</strong>外文系</p>
+
+<p><strong>地點：</strong>M009</p>
+
+<p><strong>日期：</strong>2026/12/09</p>
+
+<p><strong>時間：</strong>15:10 ~ 16:00</p>
+
+<p>
+本次講座邀請許煒婷老師分享個人職涯歷程，
+從外文系背景跨足主持與影音創作領域，
+介紹自我探索、影音內容製作、自媒體經營以及職涯轉換經驗，
+協助學生了解職涯發展的更多可能性。
+</p>
+
+</div>
+
+<br><br>
+
+<div class="card-custom">
+
+<h2>活動報名表</h2>
+
+<hr>
+
+<form id="registerForm">
+
+<div class="mb-3">
+
+<label class="form-label">
+姓名
+</label>
+
+<input
+type="text"
+id="name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Email
+</label>
+
+<input
+type="email"
+id="email"
+class="form-control"
+required>
+
+<div
+class="error"
+id="emailError">
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+對本講座最有興趣的主題
+</label>
+
+<select
+id="interest"
+class="form-select">
+
+<option>主持技巧</option>
+
+<option>影音創作</option>
+
+<option>自媒體經營</option>
+
+<option>職涯發展</option>
+
+</select>
+
+</div>
+
+<div class="form-check mb-3">
+
+<input
+class="form-check-input"
+type="checkbox"
+required>
+
+<label class="form-check-label">
+
+本人同意主辦單位蒐集上述資料，
+作為講座報名與活動通知用途。
+
+</label>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-primary">
+
+立即報名
+
+</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+亞洲大學活動報名系統
+
+</footer>
+
+<script>
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxSXg899aTrqQ3L2y6IWasz7u4Hje9Uenl5Q4Xv9I-duxFumzLnu_pTgOW2X_W12sms/exec";
+
+document
+.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const name =
+document.getElementById("name").value;
+
+const email =
+document.getElementById("email").value;
+
+const interest =
+document.getElementById("interest").value;
+
+document.getElementById("emailError").innerText="";
+
+const pattern =
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!pattern.test(email)){
+
+document
+.getElementById("emailError")
+.innerText =
+"請輸入正確 Email 格式";
+
+return;
+
+}
+
+try{
+
+await fetch(
+SCRIPT_URL,
+{
+method:"POST",
+body:JSON.stringify({
+name:name,
+email:email,
+interest:interest
+})
+}
+);
+
+document
+.getElementById("message")
+.innerHTML =
+"✅ 報名成功！";
+
+document
+.getElementById("registerForm")
+.reset();
+
+}catch(error){
+
+document
+.getElementById("message")
+.innerHTML =
+"❌ 送出失敗，請稍後再試";
+
+}
+
+});
+
+</script>
+
+</body>
+<div
+style="
+background:red;
+color:white;
+text-align:center;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+">
+
+⚠ 本活動報名網頁僅供課程練習使用，
+非正式活動報名網站 ⚠
+
+</div>
+</html>
